@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { TextmodeOverlayTarget } from '../../src/types';
+import type { TextmodeOverlayTarget } from '../../src/types.js';
 import {
 	assertAxisAlignedTransform,
 	measureOutputCoordinateSpace,
 	measureTargetGeometry,
 	projectGeometry,
 	assertValidTarget,
-} from '../../src/runtime/OverlayGeometry';
-import { mockRenderedRect, rect } from '../helpers/dom';
+} from '../../src/runtime/OverlayGeometry.js';
+import { mockRenderedRect, rect } from '../helpers/dom.js';
 
 function project(target: TextmodeOverlayTarget, output: HTMLCanvasElement) {
 	const targetGeometry = measureTargetGeometry(target);
@@ -22,6 +22,7 @@ function createOutput(width: number, height: number, scaleX = 1, scaleY = 1): HT
 	output.style.height = `${height}px`;
 	output.style.left = '0px';
 	output.style.top = '0px';
+	document.body.append(output);
 	mockRenderedRect(output, scaleX, scaleY);
 	return output;
 }
@@ -81,6 +82,7 @@ describe('OverlayGeometry', () => {
 			document.head.append(style);
 			const output = document.createElement('canvas');
 			output.className = 'resolved-offset';
+			document.body.append(output);
 			vi.spyOn(output, 'getBoundingClientRect').mockReturnValue(rect(40, 30, 200, 100));
 
 			expect(measureOutputCoordinateSpace(output)).toEqual({
@@ -166,7 +168,7 @@ describe('OverlayGeometry', () => {
 	it.each([
 		['rotate', '180deg'],
 		['scale', '-1 1'],
-		['scale', '1 1 1'],
+		['scale', '0 1'],
 		['translate', '1px 2px 3px'],
 	] as const)('rejects an individual target %s transform', (property, value) => {
 		const target = document.createElement('canvas');

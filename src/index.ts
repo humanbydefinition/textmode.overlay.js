@@ -23,9 +23,9 @@
  * @showCategories
  */
 
-import './augmentations';
+import './augmentations.js';
 import type { TextmodePlugin } from 'textmode.js';
-import { OverlayPlugin } from './OverlayPlugin';
+import { OverlayPlugin } from './OverlayPlugin.js';
 
 export { OverlayPlugin };
 export type {
@@ -33,7 +33,7 @@ export type {
 	TextmodeOverlayPointerEvents,
 	TextmodeOverlaySetTargetOptions,
 	TextmodeOverlayTarget,
-} from './types';
+} from './types.js';
 
 declare global {
 	interface Window {

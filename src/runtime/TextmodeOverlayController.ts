@@ -1,9 +1,8 @@
 import type { TextmodeTexture, Textmodifier } from 'textmode.js';
-import { assertValidOutputCanvas, assertValidTarget, ERROR_PREFIX } from './OverlayGeometry';
-import { OverlaySynchronizer } from './OverlaySynchronizer';
-import type { TextmodeOverlayController, TextmodeOverlaySetTargetOptions, TextmodeOverlayTarget } from '../types';
+import { assertValidOutputCanvas, assertValidTarget, ERROR_PREFIX } from './OverlayGeometry.js';
+import { OverlaySynchronizer } from './OverlaySynchronizer.js';
+import type { TextmodeOverlayController, TextmodeOverlaySetTargetOptions, TextmodeOverlayTarget } from '../types.js';
 
-/** @internal */
 export class TextmodeOverlayControllerImpl implements TextmodeOverlayController {
 	private readonly _textmodifier: Textmodifier;
 	private readonly _output: HTMLCanvasElement;
@@ -89,8 +88,6 @@ export class TextmodeOverlayControllerImpl implements TextmodeOverlayController 
 
 	/**
 	 * Request synchronization from the host plugin adapter.
-	 *
-	 * @internal
 	 */
 	public requestSynchronization(): void {
 		this._assertActive();
@@ -99,8 +96,6 @@ export class TextmodeOverlayControllerImpl implements TextmodeOverlayController 
 
 	/**
 	 * Synchronize target geometry immediately at a host lifecycle boundary.
-	 *
-	 * @internal
 	 */
 	public synchronizeImmediately(options: { forceResize?: boolean } = {}): void {
 		this._assertActive();

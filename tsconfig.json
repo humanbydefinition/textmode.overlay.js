@@ -1,6 +1,7 @@
 {
 	"extends": "@textmode/tsconfig/browser-library.json",
 	"compilerOptions": {
+		"types": ["node"],
 		"paths": {
 			"textmode.overlay.js": ["./src/index.ts"]
 		}

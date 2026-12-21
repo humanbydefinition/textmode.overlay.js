@@ -4,8 +4,6 @@ import type { TextmodeTexture } from 'textmode.js';
  * A live browser media element that can be sampled by the overlay controller.
  *
  * @category Target types
- *
- * @see {@link https://code.textmode.art/api/textmode.overlay.js/type-aliases/TextmodeOverlayTarget | TextmodeOverlayTarget API reference}
  */
 export type TextmodeOverlayTarget = HTMLCanvasElement | HTMLVideoElement;
 
@@ -16,8 +14,6 @@ export type TextmodeOverlayTarget = HTMLCanvasElement | HTMLVideoElement;
  * opt into `'auto'` when the overlay itself must receive pointer input.
  *
  * @category Target types
- *
- * @see {@link https://code.textmode.art/api/textmode.overlay.js/type-aliases/TextmodeOverlayPointerEvents | TextmodeOverlayPointerEvents API reference}
  */
 export type TextmodeOverlayPointerEvents = 'auto' | 'none';
 
@@ -25,16 +21,12 @@ export type TextmodeOverlayPointerEvents = 'auto' | 'none';
  * Options accepted when binding a target.
  *
  * @category Target binding
- *
- * @see {@link https://code.textmode.art/api/textmode.overlay.js/interfaces/TextmodeOverlaySetTargetOptions | TextmodeOverlaySetTargetOptions API reference}
  */
 export interface TextmodeOverlaySetTargetOptions {
 	/**
 	 * Pointer-event policy applied to the output canvas.
 	 *
 	 * @default 'none'
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.overlay.js/interfaces/TextmodeOverlaySetTargetOptions#pointerevents | pointerEvents API reference}
 	 */
 	pointerEvents?: TextmodeOverlayPointerEvents;
 }
@@ -55,16 +47,12 @@ export interface TextmodeOverlaySetTargetOptions {
  *
  * @categoryDescription Visibility
  * Show, hide, and toggle only the output canvas while sampling continues.
- *
- * @see {@link https://code.textmode.art/api/textmode.overlay.js/interfaces/TextmodeOverlayController | TextmodeOverlayController API reference}
  */
 export interface TextmodeOverlayController {
 	/**
 	 * The currently sampled canvas or video.
 	 *
 	 * @category Controller state
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.overlay.js/interfaces/TextmodeOverlayController#target | TextmodeOverlayController.target API reference}
 	 */
 	readonly target: TextmodeOverlayTarget | undefined;
 
@@ -72,8 +60,6 @@ export interface TextmodeOverlayController {
 	 * The configurable texture created from {@link target}.
 	 *
 	 * @category Controller state
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.overlay.js/interfaces/TextmodeOverlayController#source | TextmodeOverlayController.source API reference}
 	 */
 	readonly source: TextmodeTexture | undefined;
 
@@ -94,8 +80,6 @@ export interface TextmodeOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/OverlayPlugin/pointerEvents/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.overlay.js/interfaces/TextmodeOverlayController#settarget | TextmodeOverlayController.setTarget API reference}
 	 */
 	setTarget(target: TextmodeOverlayTarget, options?: TextmodeOverlaySetTargetOptions): TextmodeTexture;
 
@@ -106,8 +90,6 @@ export interface TextmodeOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/OverlayPlugin/binding/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.overlay.js/interfaces/TextmodeOverlayController#cleartarget | TextmodeOverlayController.clearTarget API reference}
 	 */
 	clearTarget(): void;
 
@@ -120,8 +102,6 @@ export interface TextmodeOverlayController {
 	 * ```ts
 	 * t.overlay.show();
 	 * ```
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.overlay.js/interfaces/TextmodeOverlayController#show | TextmodeOverlayController.show API reference}
 	 */
 	show(): void;
 
@@ -134,8 +114,6 @@ export interface TextmodeOverlayController {
 	 * ```ts
 	 * t.overlay.hide();
 	 * ```
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.overlay.js/interfaces/TextmodeOverlayController#hide | TextmodeOverlayController.hide API reference}
 	 */
 	hide(): void;
 
@@ -148,8 +126,6 @@ export interface TextmodeOverlayController {
 	 * ```ts
 	 * t.overlay.toggle();
 	 * ```
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.overlay.js/interfaces/TextmodeOverlayController#toggle | TextmodeOverlayController.toggle API reference}
 	 */
 	toggle(): void;
 
@@ -164,8 +140,6 @@ export interface TextmodeOverlayController {
 	 * ```ts
 	 * if (t.overlay.isVisible()) t.overlay.hide();
 	 * ```
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.overlay.js/interfaces/TextmodeOverlayController#isvisible | TextmodeOverlayController.isVisible API reference}
 	 */
 	isVisible(): boolean;
 }
