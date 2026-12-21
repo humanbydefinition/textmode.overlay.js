@@ -1,3 +1,3 @@
-export * from './dom';
-export * from './observers';
-export * from './raf';
+export * from './dom.js';
+export * from './observers.js';
+export * from './raf.js';

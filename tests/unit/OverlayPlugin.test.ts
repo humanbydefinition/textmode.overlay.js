@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TextmodeExtensionDescriptor, TextmodePluginContext, Textmodifier } from 'textmode.js';
-import { OverlayPlugin } from '../../src/OverlayPlugin';
-import type { TextmodeOverlayControllerImpl } from '../../src/runtime/TextmodeOverlayController';
-import packageMetadata from '../../package.json';
+import { OverlayPlugin } from '../../src/OverlayPlugin.js';
+import type { TextmodeOverlayControllerImpl } from '../../src/runtime/TextmodeOverlayController.js';
+import packageMetadata from '../../package.json' with { type: 'json' };
 import {
 	flushAnimationFrame,
 	installAnimationFrameMock,
@@ -10,7 +10,7 @@ import {
 	mockRenderedRect,
 	rect,
 	setRect,
-} from '../helpers';
+} from '../helpers/index.js';
 
 interface PluginHarness {
 	output: HTMLCanvasElement;

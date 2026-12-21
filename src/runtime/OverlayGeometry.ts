@@ -1,6 +1,5 @@
-import type { TextmodeOverlayTarget } from '../types';
+import type { TextmodeOverlayTarget } from '../types.js';
 
-/** @internal */
 export const ERROR_PREFIX = '[textmode.overlay.js]';
 const AXIS_ALIGNMENT_TOLERANCE = 1e-8;
 const UNSUPPORTED_TRANSFORM_MESSAGE = `${ERROR_PREFIX} Only finite, positive, axis-aligned transforms are supported. Rotations, skew, reflections, and collapsed axes are not supported.`;
@@ -8,8 +7,6 @@ const UNSUPPORTED_OUTPUT_BOX_MESSAGE = `${ERROR_PREFIX} The textmode output canv
 
 /**
  * Internal immutable geometry value used by the synchronizer.
- *
- * @internal
  */
 export type OverlayGeometry = Readonly<{
 	left: number;
@@ -25,8 +22,6 @@ export type OverlayGeometry = Readonly<{
  * viewport position of the output canvas's local `(0, 0)`. The pair lets the
  * synchronizer express a target's viewport rectangle in the output canvas's own
  * CSS pixel space, so ancestor transforms and CSS `zoom` are only applied once.
- *
- * @internal
  */
 export type OverlayCoordinateSpace = Readonly<{
 	scaleX: number;
@@ -37,8 +32,6 @@ export type OverlayCoordinateSpace = Readonly<{
 
 /**
  * Validate a target and preserve the package's public error contract.
- *
- * @internal
  */
 export function assertValidTarget(target: unknown, output: HTMLCanvasElement): asserts target is TextmodeOverlayTarget {
 	const isCanvas = typeof HTMLCanvasElement !== 'undefined' && target instanceof HTMLCanvasElement;
@@ -54,8 +47,6 @@ export function assertValidTarget(target: unknown, output: HTMLCanvasElement): a
 
 /**
  * Validate output-canvas box assumptions before a binding mutates DOM or texture state.
- *
- * @internal
  */
 export function assertValidOutputCanvas(output: HTMLCanvasElement): void {
 	assertSupportedOutputBox(getComputedStyle(output));
@@ -63,8 +54,6 @@ export function assertValidOutputCanvas(output: HTMLCanvasElement): void {
 
 /**
  * Reject transforms that cannot be represented by axis-aligned overlay geometry.
- *
- * @internal
  */
 export function assertAxisAlignedTransform(transform: string): void {
 	if (!transform || transform === 'none') return;
@@ -110,8 +99,6 @@ export function assertAxisAlignedTransform(transform: string): void {
  * Transform contributions from the target and its ancestors are included, which
  * is exactly what the output canvas must visually match. Falls back to the
  * target's intrinsic dimensions when the layout rectangle collapses to zero.
- *
- * @internal
  */
 export function measureTargetGeometry(target: TextmodeOverlayTarget): OverlayGeometry | undefined {
 	assertSupportedTransformChain(target);
@@ -138,8 +125,6 @@ export function measureTargetGeometry(target: TextmodeOverlayTarget): OverlayGeo
  * box and its used CSS size is precisely the accumulated ancestor scale (from
  * transforms and CSS `zoom`). Returns `undefined` while the output is not
  * measurable, so synchronization can safely retry later.
- *
- * @internal
  */
 export function measureOutputCoordinateSpace(output: HTMLCanvasElement): OverlayCoordinateSpace | undefined {
 	const rect = output.getBoundingClientRect();
@@ -166,8 +151,6 @@ export function measureOutputCoordinateSpace(output: HTMLCanvasElement): Overlay
 
 /**
  * Express a target's viewport geometry as output-canvas-local CSS pixels.
- *
- * @internal
  */
 export function projectGeometry(target: OverlayGeometry, space: OverlayCoordinateSpace): OverlayGeometry {
 	return {
@@ -180,8 +163,6 @@ export function projectGeometry(target: OverlayGeometry, space: OverlayCoordinat
 
 /**
  * Compare complete geometry values.
- *
- * @internal
  */
 export function sameGeometry(a: OverlayGeometry | undefined, b: OverlayGeometry): boolean {
 	return !!a && a.left === b.left && a.top === b.top && a.width === b.width && a.height === b.height;

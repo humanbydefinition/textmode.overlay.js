@@ -1,6 +1,6 @@
 import type { TextmodePlugin } from 'textmode.js';
-import packageMetadata from '../package.json';
-import { TextmodeOverlayControllerImpl } from './runtime/TextmodeOverlayController';
+import packageMetadata from '../package.json' with { type: 'json' };
+import { TextmodeOverlayControllerImpl } from './runtime/TextmodeOverlayController.js';
 
 /**
  * Installs an isolated overlay controller on each textmode.js instance.
@@ -12,8 +12,6 @@ import { TextmodeOverlayControllerImpl } from './runtime/TextmodeOverlayControll
  * const t = textmode.create({ plugins: [OverlayPlugin] });
  * t.overlay.setTarget(document.querySelector('canvas'));
  * ```
- *
- * @see {@link https://code.textmode.art/api/textmode.overlay.js/variables/OverlayPlugin | OverlayPlugin API reference}
  */
 export const OverlayPlugin: TextmodePlugin = {
 	name: packageMetadata.name,

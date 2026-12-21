@@ -1,19 +1,18 @@
-import type { TextmodeOverlayPointerEvents, TextmodeOverlayTarget } from '../types';
+import type { TextmodeOverlayPointerEvents, TextmodeOverlayTarget } from '../types.js';
 import {
 	assertValidOutputCanvas,
 	measureOutputCoordinateSpace,
 	measureTargetGeometry,
 	projectGeometry,
 	sameGeometry,
-} from './OverlayGeometry';
-import type { OverlayGeometry } from './OverlayGeometry';
+} from './OverlayGeometry.js';
+import type { OverlayGeometry } from './OverlayGeometry.js';
 
 type CanvasStyleSnapshot = Pick<
 	CSSStyleDeclaration,
 	'position' | 'left' | 'top' | 'width' | 'height' | 'zIndex' | 'display' | 'pointerEvents'
 >;
 
-/** @internal */
 export class OverlaySynchronizer {
 	private readonly _output: HTMLCanvasElement;
 	private readonly _resizeCanvas: (width: number, height: number) => void;
