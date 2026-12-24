@@ -61,7 +61,7 @@
 		"test:integration": "textmode-build test --project integration"
 	},
 	"peerDependencies": {
-		"textmode.js": ">=0.20.0-beta.1 <1.0.0"
+		"textmode.js": ">=0.20.0-beta.1 <1.0.0 || ^1.0.0"
 	},
 	"devDependencies": {
 		"@textmode/build": "^0.4.0",
