@@ -24,7 +24,6 @@
  */
 
 import './augmentations.js';
-import type { TextmodePlugin } from 'textmode.js';
 import { OverlayPlugin } from './OverlayPlugin.js';
 
 export { OverlayPlugin };
@@ -35,10 +34,6 @@ export type {
 	TextmodeOverlayTarget,
 } from './types.js';
 
-declare global {
-	interface Window {
-		OverlayPlugin?: TextmodePlugin;
-	}
-}
-
-if (typeof window !== 'undefined') window.OverlayPlugin = OverlayPlugin;
+// No browser globals are installed at import time: importing this package must not
+// overwrite properties owned by the host page. Browser consumers use the UMD
+// bundle global namespace or named ESM imports instead.
