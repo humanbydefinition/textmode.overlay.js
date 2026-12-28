@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Textmodifier } from 'textmode.js';
-import { OverlayPlugin, type TextmodeOverlayController } from '../../src/index.js';
+import { OverlayPlugin, type TextmodeOverlayController } from '../../src/index';
 import packageMetadata from '../../package.json' with { type: 'json' };
 
 describe('public entrypoint', () => {

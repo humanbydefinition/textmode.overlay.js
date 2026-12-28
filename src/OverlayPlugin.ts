@@ -1,6 +1,6 @@
 import type { TextmodePlugin } from 'textmode.js';
 import packageMetadata from '../package.json' with { type: 'json' };
-import { TextmodeOverlayControllerImpl } from './runtime/TextmodeOverlayController.js';
+import { TextmodeOverlayControllerImpl } from './runtime/TextmodeOverlayController';
 
 /**
  * Installs an isolated overlay controller on each textmode.js instance.

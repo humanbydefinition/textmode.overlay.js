@@ -1,4 +1,4 @@
-import type { TextmodeOverlayTarget } from '../types.js';
+import type { TextmodeOverlayTarget } from '../types';
 
 export const ERROR_PREFIX = '[textmode.overlay.js]';
 const AXIS_ALIGNMENT_TOLERANCE = 1e-8;

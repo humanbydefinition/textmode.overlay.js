@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { OverlaySynchronizer } from '../../src/runtime/OverlaySynchronizer.js';
+import { OverlaySynchronizer } from '../../src/runtime/OverlaySynchronizer';
 import {
 	flushAnimationFrame,
 	getRafCallbacks,
@@ -8,7 +8,7 @@ import {
 	mockRenderedRect,
 	rect,
 	ResizeObserverDouble,
-} from '../helpers/index.js';
+} from '../helpers/index';
 
 beforeEach(() => {
 	installResizeObserver();

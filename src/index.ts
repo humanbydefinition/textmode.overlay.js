@@ -23,8 +23,8 @@
  * @showCategories
  */
 
-import './augmentations.js';
-import { OverlayPlugin } from './OverlayPlugin.js';
+import './augmentations';
+import { OverlayPlugin } from './OverlayPlugin';
 
 export { OverlayPlugin };
 export type {
@@ -32,7 +32,7 @@ export type {
 	TextmodeOverlayPointerEvents,
 	TextmodeOverlaySetTargetOptions,
 	TextmodeOverlayTarget,
-} from './types.js';
+} from './types';
 
 // No browser globals are installed at import time: importing this package must not
 // overwrite properties owned by the host page. Browser consumers use the UMD

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TextmodeTexture, Textmodifier } from 'textmode.js';
-import { TextmodeOverlayControllerImpl } from '../../src/runtime/TextmodeOverlayController.js';
+import { TextmodeOverlayControllerImpl } from '../../src/runtime/TextmodeOverlayController';
 import {
 	flushAnimationFrame,
 	getRafCallbacks,
@@ -10,7 +10,7 @@ import {
 	rect,
 	ResizeObserverDouble,
 	setRect,
-} from '../helpers/index.js';
+} from '../helpers/index';
 
 type Harness = {
 	controller: TextmodeOverlayControllerImpl;

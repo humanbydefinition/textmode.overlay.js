@@ -1,7 +1,7 @@
 import type { TextmodeTexture, Textmodifier } from 'textmode.js';
-import { assertValidOutputCanvas, assertValidTarget, ERROR_PREFIX } from './OverlayGeometry.js';
-import { OverlaySynchronizer } from './OverlaySynchronizer.js';
-import type { TextmodeOverlayController, TextmodeOverlaySetTargetOptions, TextmodeOverlayTarget } from '../types.js';
+import { assertValidOutputCanvas, assertValidTarget, ERROR_PREFIX } from './OverlayGeometry';
+import { OverlaySynchronizer } from './OverlaySynchronizer';
+import type { TextmodeOverlayController, TextmodeOverlaySetTargetOptions, TextmodeOverlayTarget } from '../types';
 
 export class TextmodeOverlayControllerImpl implements TextmodeOverlayController {
 	private readonly _textmodifier: Textmodifier;
