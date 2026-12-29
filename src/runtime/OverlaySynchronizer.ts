@@ -5,8 +5,8 @@ import {
 	measureTargetGeometry,
 	projectGeometry,
 	sameGeometry,
+	type OverlayGeometry,
 } from './OverlayGeometry';
-import type { OverlayGeometry } from './OverlayGeometry';
 
 type CanvasStyleSnapshot = Pick<
 	CSSStyleDeclaration,

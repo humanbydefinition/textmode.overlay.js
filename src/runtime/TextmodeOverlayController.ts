@@ -21,16 +21,6 @@ export class TextmodeOverlayControllerImpl implements TextmodeOverlayController 
 		);
 	}
 
-	public get target(): TextmodeOverlayTarget | undefined {
-		this._assertActive();
-		return this._target;
-	}
-
-	public get source(): TextmodeTexture | undefined {
-		this._assertActive();
-		return this._source;
-	}
-
 	public setTarget(target: TextmodeOverlayTarget, options: TextmodeOverlaySetTargetOptions = {}): TextmodeTexture {
 		this._assertActive();
 		assertValidTarget(target, this._output);
@@ -121,5 +111,15 @@ export class TextmodeOverlayControllerImpl implements TextmodeOverlayController 
 		this._source?.dispose();
 		this._source = undefined;
 		this._target = undefined;
+	}
+
+	public get target(): TextmodeOverlayTarget | undefined {
+		this._assertActive();
+		return this._target;
+	}
+
+	public get source(): TextmodeTexture | undefined {
+		this._assertActive();
+		return this._source;
 	}
 }
