@@ -28,25 +28,6 @@ Bind a target once with `t.overlay.setTarget()`, then sample it with the same ch
 Follow the [official installation guide](https://code.textmode.art/docs/installation) to install
 `textmode.overlay.js` alongside `textmode.js` with npm or browser-ready UMD bundles.
 
-### Classic script tags
-
-Load the core UMD bundle first and the add-on second. Use `OverlayPlugin` directly in
-your plugins list. Adjust these paths to your local bundles.
-
-```html
-<script src="./textmode.umd.js"></script>
-<script src="./textmode.overlay.umd.js"></script>
-<script>
-  const t = textmode.create({ plugins: [OverlayPlugin] });
-  t.draw(() => t.print('A', 0, 0));
-</script>
-```
-
-If the page already defines `OverlayPlugin`, use `TextmodeOverlay.OverlayPlugin`.
-The previous `textmodeOverlay` namespace is also available when that name is free.
-
-For ES modules, use `import { OverlayPlugin } from 'textmode.overlay.js'`.
-
 ## Next steps
 
 - **[Read the documentation](https://code.textmode.art/)** for core concepts and plugin workflows.
