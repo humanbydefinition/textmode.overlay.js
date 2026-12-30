@@ -73,8 +73,8 @@ export interface TextmodeOverlayController {
 	 *
 	 * @category Target binding
 	 *
-	 * @param target Canvas or video to sample.
-	 * @param options Binding options, including the output canvas pointer-event policy.
+	 * @param target - Canvas or video to sample.
+	 * @param options - Binding options, including the output canvas pointer-event policy.
 	 * @returns The configurable texture source.
 	 * @throws {TypeError | Error} When the target kind or target/output geometry cannot be represented by an axis-aligned canvas.
 	 *
