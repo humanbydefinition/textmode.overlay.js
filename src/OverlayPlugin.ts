@@ -3,9 +3,9 @@ import packageMetadata from '../package.json' with { type: 'json' };
 import { TextmodeOverlayControllerImpl } from './runtime/TextmodeOverlayController';
 
 /**
- * Installs an isolated overlay controller on each textmode.js instance.
+ * Install the overlay plugin and register the sketch-owned `t.overlay` controller.
  *
- * @category Workflow
+ * @category Core workflow
  *
  * @example
  * ```ts

@@ -1,24 +1,22 @@
 /**
  * @packageDocumentation
  *
- * DOM overlay target capture and geometry synchronization for textmode.js.
+ * Sample a live canvas or video and align the textmode output canvas above it.
+ * Each textmode.js instance owns its own `t.overlay` controller.
  *
  * ## Sketch workflow
  *
  * 1. Add {@link OverlayPlugin} to the sketch's plugins.
- * 2. Bind a live canvas or video with `t.overlay.setTarget()`.
+ * 2. Bind a live canvas or video with {@link TextmodeOverlayController.setTarget}.
  * 3. Shape the returned texture with the standard character, color, conversion,
  *    and transform settings.
  * 4. Show, hide, or toggle the output canvas while drawing continues.
  *
- * @categoryDescription Workflow
- * The plugin that installs the overlay controller on textmode.js layers.
+ * @categoryDescription Core workflow
+ * Install the plugin and use the controller on your sketch.
  *
- * @categoryDescription Overlay controller
- * The per-instance controller that samples a target and keeps the output aligned.
- *
- * @categoryDescription Target types
- * The live browser media elements the overlay can sample.
+ * @categoryDescription Targets & pointer events
+ * Choose a canvas or video and decide whether the output receives pointer input.
  *
  * @showCategories
  */
