@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { TextmodeOverlayTarget } from '../../src/types.js';
+import type { TextmodeOverlayTarget } from '../../src/types';
 import {
 	assertAxisAlignedTransform,
 	measureOutputCoordinateSpace,
 	measureTargetGeometry,
 	projectGeometry,
 	assertValidTarget,
-} from '../../src/runtime/OverlayGeometry.js';
-import { mockRenderedRect, rect } from '../helpers/dom.js';
+} from '../../src/runtime/OverlayGeometry';
+import { mockRenderedRect, rect } from '../helpers/dom';
 
 function project(target: TextmodeOverlayTarget, output: HTMLCanvasElement) {
 	const targetGeometry = measureTargetGeometry(target);

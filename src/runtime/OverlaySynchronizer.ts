@@ -1,12 +1,12 @@
-import type { TextmodeOverlayPointerEvents, TextmodeOverlayTarget } from '../types.js';
+import type { TextmodeOverlayPointerEvents, TextmodeOverlayTarget } from '../types';
 import {
 	assertValidOutputCanvas,
 	measureOutputCoordinateSpace,
 	measureTargetGeometry,
 	projectGeometry,
 	sameGeometry,
-} from './OverlayGeometry.js';
-import type { OverlayGeometry } from './OverlayGeometry.js';
+	type OverlayGeometry,
+} from './OverlayGeometry';
 
 type CanvasStyleSnapshot = Pick<
 	CSSStyleDeclaration,

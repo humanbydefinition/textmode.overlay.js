@@ -1,7 +1,7 @@
 import type { TextmodeTexture, Textmodifier } from 'textmode.js';
-import { assertValidOutputCanvas, assertValidTarget, ERROR_PREFIX } from './OverlayGeometry.js';
-import { OverlaySynchronizer } from './OverlaySynchronizer.js';
-import type { TextmodeOverlayController, TextmodeOverlaySetTargetOptions, TextmodeOverlayTarget } from '../types.js';
+import { assertValidOutputCanvas, assertValidTarget, ERROR_PREFIX } from './OverlayGeometry';
+import { OverlaySynchronizer } from './OverlaySynchronizer';
+import type { TextmodeOverlayController, TextmodeOverlaySetTargetOptions, TextmodeOverlayTarget } from '../types';
 
 export class TextmodeOverlayControllerImpl implements TextmodeOverlayController {
 	private readonly _textmodifier: Textmodifier;
@@ -19,16 +19,6 @@ export class TextmodeOverlayControllerImpl implements TextmodeOverlayController 
 		this._synchronizer = new OverlaySynchronizer(this._output, (width, height) =>
 			this._textmodifier.resizeCanvas(width, height)
 		);
-	}
-
-	public get target(): TextmodeOverlayTarget | undefined {
-		this._assertActive();
-		return this._target;
-	}
-
-	public get source(): TextmodeTexture | undefined {
-		this._assertActive();
-		return this._source;
 	}
 
 	public setTarget(target: TextmodeOverlayTarget, options: TextmodeOverlaySetTargetOptions = {}): TextmodeTexture {
@@ -121,5 +111,15 @@ export class TextmodeOverlayControllerImpl implements TextmodeOverlayController 
 		this._source?.dispose();
 		this._source = undefined;
 		this._target = undefined;
+	}
+
+	public get target(): TextmodeOverlayTarget | undefined {
+		this._assertActive();
+		return this._target;
+	}
+
+	public get source(): TextmodeTexture | undefined {
+		this._assertActive();
+		return this._source;
 	}
 }
